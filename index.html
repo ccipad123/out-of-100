@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of 100 · Risk in plain sight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#133743;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1140px,92%);margin:auto}header,nav,.line,footer,#top,.switch,#presets,label,#leg{display:flex;align-items:center;gap:12px}nav{margin-left:auto}
+header{min-height:78px;border-bottom:1px solid #bacacb}header b{letter-spacing:-.045em;font-size:23px}#mark{display:grid;grid-template-columns:repeat(3,8px);gap:3px}
+#mark i{background:#10635d;border-radius:50%;width:8px;height:8px}#mark i:nth-child(-n+2){background:#c34644;border-radius:1px}
+a{color:#08655f;text-underline-offset:4px}nav a{font-size:15px}
+button{font:inherit;color:#173c44;background:white;border:1px solid #96b2b6;padding:8px 16px;cursor:pointer;border-radius:6px;font-weight:600}
+button:hover{background:#e1eceb}button[aria-pressed=true],.primary{background:#0d5f5b;color:white;border-color:#0d5f5b}.primary:hover{background:#093e40}
+:focus-visible{outline:3px solid #b5365a;outline-offset:3px}h1,h2,p{margin:0;text-wrap:pretty}#top{align-items:end;justify-content:space-between;padding:42px 0 30px}
+h1{font:normal clamp(38px,4.4vw,66px)/1.05 Georgia,serif;letter-spacing:-.034em}h1 em{color:#0b7169}#top p{color:#45616a;margin-top:13px;font-size:17px}
+.eyebrow{color:#40616d;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:750}
+#main{display:grid;grid-template-columns:35% 1fr;gap:0;border:1px solid #bbcdcf;border-radius:14px;background:white;overflow:hidden}
+#controls{background:#e5eeed;padding:30px 32px;display:flex;flex-direction:column;gap:20px}
+label{font-weight:650;justify-content:space-between}output,.stats strong{font-variant-numeric:tabular-nums}output{font-size:23px}input{width:100%;margin:4px 0;height:25px;accent-color:#08665e;cursor:pointer}#presets{gap:6px;flex-wrap:wrap}#presets button{font-size:14px;padding:7px 11px}
+#controls p,#leg,.note{font-size:14px;color:#3b5863}#controls .eyebrow{margin-bottom:9px}#presets+p{margin-top:9px}
+#sheet{padding:29px 36px;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.stats{display:flex;justify-content:space-between;align-items:start;gap:18px}.stats>div{flex:1}.stats strong{font:normal clamp(33px,4.5vw,60px)/1.1 Georgia,serif;display:block;margin-top:2px}
+.stats b{display:block;font-size:14px;color:#3d5a65}.stats>div:last-child strong{color:#a23736}
+#headline{background:#113f4a;color:white;font:normal 23px/1.28 Georgia,serif;padding:17px 21px;border-radius:7px}#leg{flex-wrap:wrap;gap:8px 18px}#leg span{display:flex;align-items:center;gap:6px}#leg i{display:inline-block;width:13px;height:13px}
+#leg span:nth-child(1) i{background:#106760;border-radius:100%}#leg span:nth-child(2) i{background:repeating-linear-gradient(-45deg,#ba3d3e 0,#ba3d3e 3px,white 3px,white 4px);border:1px solid #ba3d3e}
+#leg span:nth-child(3) i{background:#dce5e8;border-radius:50%}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:32px}#compare b{display:block;font-size:15px;margin-bottom:9px}svg{display:block;width:100%;height:auto}
+#end{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}#end button{font-size:14px}.line{justify-content:space-between}
+details{padding:21px 0;max-width:74ch}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0;color:#2c4e55}footer{margin:5px 0 28px;color:#425c65;font-size:14px;justify-content:space-between}.note{margin:16px 0 0}
+[lang=zh-CN] #headline{font-family:inherit;font-size:20px}
+@media(max-width:850px){#main{grid-template-columns:1fr}#controls{display:grid;gap:13px;grid-template-columns:1fr 1fr;padding:22px}#preset-wrap,#end{grid-column:1/-1}#top{padding:26px 0 20px}#top .eyebrow{display:none}#sheet{padding:22px}#compare{gap:22px}header{min-height:62px}#top p{font-size:15px}#end{display:none}#mobile{display:flex;gap:9px;margin:18px 0 8px}#mobile button{font-size:14px}}
+@media(min-width:851px){#mobile{display:none}}@media(max-width:540px){h1{font-size:36px}h1 em{display:block}nav a{display:none}#controls,#sheet{padding:16px}label{align-items:start;flex-direction:column;gap:0}#headline{font-size:20px}#leg{font-size:13px;gap:5px 14px}#compare{gap:12px}#compare b,.stats b{font-size:13px}footer{flex-wrap:wrap}}
+</style></head><body><main>
+<header><span id="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Out of 100</b><nav><a href="#how" id="method"></a><button id="lang">中文</button></nav></header>
+<div id="top"><div><h1 id="title"></h1><p id="deck"></p></div><div class="eyebrow" id="mode"></div></div>
+<section id="main"><div id="controls">
+<div id="preset-wrap"><h2 id="pick" class="eyebrow"></h2><div id="presets"></div><p id="prompt"></p></div>
+<div><label for="x"><span id="xa"></span><output id="a" for="x"></output></label><input type="range" min="0" max="100" id="x" value="8"></div>
+<div><label for="y"><span id="ya"></span><output id="b" for="y"></output></label><input type="range" min="0" max="100" id="y" value="4"></div>
+<div id="end"><button class="primary" data-act="save"></button><button data-act="swap"></button></div>
+</div>
+<div id="sheet"><div class="stats" aria-live="polite"><div><span class="eyebrow" id="rel"></span><strong id="change"></strong><b id="word"></b></div><div><span class="eyebrow" id="abs"></span><strong id="diff"></strong><b id="dword"></b></div></div>
+<div id="compare"><div><b id="left"></b><svg id="g1" viewBox="0 0 280 175" role="img"></svg></div><div><b id="right"></b><svg id="g2" viewBox="0 0 280 175" role="img"></svg></div></div>
+<div id="leg"><span><i></i><span id="common"></span></span><span><i></i><span id="delta"></span></span><span><i></i><span id="rest"></span></span></div>
+<div id="headline" aria-live="polite"></div></div></section>
+<div id="mobile"><button class="primary" data-act="save"></button><button data-act="swap"></button></div>
+<p class="note" id="alt"></p>
+<details id="how"><summary id="details"></summary><p id="explain"></p><p id="example"></p><p><a href="https://www.nice.org.uk/guidance/ng197/chapter/recommendations#communicating-risks-benefits-and-consequences" target="_blank" rel="noopener">NICE · Shared decision making, NG197 §1.4</a></p></details>
+<footer><span id="safe"></span><span id="privacy"></span></footer></main>
+<script>
+const $=key=>document.getElementById(key),on=(k,v)=>$(k).textContent=v;
+let zh=false,x=8,y=4;
+const T=(a,b)=>zh?b:a;
+function people(el,n,other){
+ let a=Math.min(n,other),s='';
+ for(let i=0;i<100;i++){
+  let X=11+i%20*13.55+(i%20>=10?10:0),Y=16+Math.floor(i/20)*35;
+  let diff=i>=a&&i<n,cc=i<a?'#106760':diff?'#b94143':'#d5e2e4';
+  s+='<g transform="translate('+X+' '+Y+')" fill="'+cc+'">'+(diff?'<rect x="-5.5" y="-10" width="11" height="21" rx="1"/><path d="M-4 5L4 -4 M-4 0L3 -8" stroke="white" fill="none" stroke-width="1.35"/>':'<circle cy="-7" r="3.4"/><path d="M-5 0Q-5 -2 -2 -2H2Q5 -2 5 0V4H3L2.6 11H-2.6L-3 4H-5Z"/>')+'</g>';
+ }
+ el.innerHTML=s;el.setAttribute('aria-label',T(n+' people out of 100, including '+(n-a)+' extra events','100 人中 '+n+' 人发生，其中多出 '+(n-a)+' 人'))
+}
+function values(){
+ let n=Math.abs(y-x),same=n===0,dec=y<x,p=x?Math.round(n*1000/x)/10:null;
+ let rel=p===null?'—':p+'%',word=p===null?T('Undefined at zero baseline','基准为零，无法计算'):same?T('No relative change','相对风险不变'):dec?T('Lower relative risk','相对风险降低'):T('Higher relative risk','相对风险升高');
+ let dword=same?T('No difference per 100','每百人无差别'):dec?T('Fewer per 100 people','每 100 人少发生的人数'):T('More per 100 people','每 100 人多发生的人数');
+ let msg=T('In two groups of 100, '+x+' people in A and '+y+' in B experience the event. '+(same?'The rates are equal.':'That’s '+n+(dec?' fewer':' more')+' in B.'),'同样观察 100 人，A 组有 '+x+' 人发生，B 组有 '+y+' 人发生。'+(same?'两组比例相同。':'B 组'+(dec?'少':'多')+' '+n+' 人。'));
+ return {n,rel,word,dword,msg}
+}
+function calc(){
+ x=+$('x').value;y=+$('y').value;let {n,rel,word,dword,msg}=values();
+ $('title').innerHTML=x&&2*y===x?T('Half the risk. <em>How many people?</em>','风险减半，<em>到底少了几个人？</em>'):T('Two risks. <em>What changed?</em>','两组风险，<em>到底相差多少？</em>');
+ on('deck',T('Three presets share a 50% drop. Try a different starting risk, then change the second group.','三组预设的降幅都是 50%。换一个起点，或调整两组发生率，看看差值如何变化。'));
+ on('a',x+'%');on('b',y+'%');on('change',rel);on('diff',n);on('word',word);on('dword',dword);on('headline',msg);
+ on('left',T('A  ·  ','A 组  ·  ')+x+' / 100');on('right',T('B  ·  ','B 组  ·  ')+y+' / 100');
+ people($('g1'),x,y);people($('g2'),y,x);
+ on('common',T('Equal count','两组相同的数量'));on('delta',T('Extra events','相差人数'));on('rest',T('No event','未发生'));
+ on('alt',T('One figure stands for one person. Symbols compare counts, not the same people. Absolute difference: '+n+' percentage point'+(n===1?'':'s')+'.','每个图标代表 1 人。两组是不同人群，只比较人数。两组相差 '+n+' 个百分点。'));
+ document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.base===x&&y===x/2))
+}
+function locale(){
+ document.documentElement.lang=zh?'zh-CN':'en';on('lang',T('中文','English'));on('method',T('How it works','计算方法'));
+ $('title').innerHTML=T('Half the risk. <em>How many people?</em>','风险减半，<em>到底少了几个人？</em>');
+ on('deck',T('Try three headlines with the same 50% drop. See what changes when the starting risk changes.','同样是降低 50%，换一个起点，看看两组究竟差多少人。'));
+ on('mode',T('Interactive · Demo data','交互演示 · 虚拟数据'));on('pick',T('Start with a baseline','挑一个起点'));on('prompt',T('All three examples halve the risk. Move either slider to test your own comparison.','三个示例均减半。也可以移动下面两个滑块，自定义比较。'));
+ on('xa',T('A · Baseline risk','A · 基准风险'));on('ya',T('B · Comparison risk','B · 比较风险'));
+ on('rel',T('Relative change','相对变化'));on('abs',T('Absolute change','绝对变化'));on('details',T('How the maths works','这两个数字是怎么算的？'));
+ on('explain',T('We compare the same event over the same period in two equally sized groups. Absolute change in percentage points is B minus A. Relative change divides this difference by A. The cards show magnitudes and state direction in words. Relative change from zero is undefined.','假设观察相同时间段、相同事件和等大人群。B 组发生率减去 A 组发生率得到百分点差。再除以 A 组发生率就是相对变化。上方显示差值大小，方向用文字标明。起点为零时相对变化没有定义。'));
+ on('example',T('From 2 in 100 to 1 in 100 is one fewer. From 40 in 100 to 20 in 100 is twenty fewer. Both are a 50% relative reduction. These are illustrative counts, not a prediction of individual benefit.','从每百人 2 人到 1 人，少了 1 人。从 40 人到 20 人，少了 20 人。两次相对降幅都是 50%。示例不能用来预测个人获益。'));
+ on('safe',T('Fictional groups for learning. No clinical advice.','全部为虚拟人群，仅供学习。'));on('privacy',T('Works offline. Nothing is uploaded.','可离线使用，无数据上传。'));
+ document.querySelectorAll('[data-act]').forEach(b=>b.textContent=b.dataset.act==='save'?T('Save graphic ↓','保存图解 ↓'):T('Swap A / B','交换两组'));
+ calc()
+}
+$('lang').onclick=()=>{zh=!zh;locale()};
+for(let v of [2,8,40]){let b=document.createElement('button');b.dataset.base=v;b.textContent=v+'% → '+v/2+'%';b.onclick=()=>{$('x').value=v;$('y').value=v/2;calc()};$('presets').appendChild(b)}
+$('x').oninput=$('y').oninput=calc;
+function save(){
+ let c=document.createElement('canvas');c.width=1440;c.height=900;let g=c.getContext('2d');
+ g.fillStyle='#f4f7f7';g.fillRect(0,0,1440,900);let {n,rel,word,dword,msg}=values();
+ function line(s,x,y,size,color='#133743',weight=500){g.font=weight+' '+size+'px system-ui';g.fillStyle=color;g.fillText(s,x,y,1300)}
+ line('Out of 100',70,87,36,'#106760',750);line(T('Relative','相对变化')+'  '+rel,70,180,60);line(word,70,225,26);
+ line(T('Absolute','绝对变化')+'  '+n,760,180,60,'#a23736');line(dword,760,225,26);
+ for(let [k,v]of [x,y].entries()){
+ let X=k?760:70;line(k?$('right').textContent:$('left').textContent,X,315,31);
+ for(let j=0;j<100;j++){let xx=X+j%20*30+12,yy=365+Math.floor(j/20)*55;
+ g.beginPath();if(j>=Math.min(x,y)&&j<v){g.fillStyle='#b94143';g.fillRect(xx-11,yy-11,22,22);g.strokeStyle='white';g.lineWidth=3;g.moveTo(xx-10,yy+10);g.lineTo(xx+10,yy-10);g.stroke()}else{g.fillStyle=j<v?'#106760':'#c8d9db';g.arc(xx,yy,11,0,Math.PI*2);g.fill()}}}
+ line(msg,70,708,32);line($('safe').textContent,70,815,24,'#48636a');let a=document.createElement('a');a.href=c.toDataURL();a.download='Out-of-100-'+x+'-'+y+'.png';a.click()
+}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{if(b.dataset.act==='save')save();else{$('x').value=y;$('y').value=x;calc()}});
+$('method').onclick=()=>$('how').open=true;
+locale();
+</script></body></html>
